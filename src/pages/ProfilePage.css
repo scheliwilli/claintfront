@@ -1,0 +1,82 @@
+.profile-page {
+  gap: 22px;
+}
+
+.profile-page__layout {
+  width: min(560px, 100%);
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.profile-page__back {
+  margin-top: 24px;
+}
+
+.profile-page .auth-card {
+  width: 100%;
+  align-items: stretch;
+}
+
+.profile-page__user {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.profile-page__name {
+  margin: 0 0 10px;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.profile-page__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.stat-badge__num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  font-weight: 600;
+}
+
+.profile-page__change-pass {
+  align-self: flex-end;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 14px;
+}
+
+.profile-page__logout {
+  min-width: 260px;
+}
+
+@media (max-width: 640px) {
+  .profile-page__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-page__back {
+    margin-top: 0;
+  }
+}

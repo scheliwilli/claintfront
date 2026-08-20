@@ -1,0 +1,76 @@
+.dialogs-page {
+  width: min(760px, calc(100% - 48px));
+  padding-top: 28px;
+}
+
+.dialogs-page__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  position: relative;
+}
+
+.dialogs-page__title-row h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.dialogs-page__add {
+  position: absolute;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: var(--btn-grad);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 16px rgba(0, 210, 193, 0.25);
+}
+
+.dialogs-page__list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dialog-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(37, 37, 37, 0.85);
+  color: #fff;
+  text-align: left;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.dialog-card:hover {
+  border-color: rgba(0, 210, 193, 0.45);
+  transform: translateY(-1px);
+}
+
+.dialog-card__name {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.dialog-card__meta {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.dialogs-page__empty {
+  text-align: center;
+  color: var(--text-muted);
+}

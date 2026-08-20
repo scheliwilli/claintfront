@@ -1,0 +1,100 @@
+:root {
+  --bg: #121212;
+  --bg-elevated: #1c1c1c;
+  --card: rgba(37, 37, 37, 0.92);
+  --text: #ffffff;
+  --text-muted: #a8a8a8;
+  --accent: #00d2c1;
+  --accent-soft: #4fb3a5;
+  --accent-deep: #004d40;
+  --border-subtle: rgba(255, 255, 255, 0.22);
+  --border-input: rgba(204, 204, 204, 0.55);
+  --danger: #d32f2f;
+  --danger-end: #6b1d1d;
+  --header-grad: linear-gradient(90deg, #0f2f2a 0%, #121212 42%, #121212 100%);
+  --btn-grad: linear-gradient(90deg, #00d2c1 0%, #1a5c52 55%, rgba(18, 40, 36, 0.85) 100%);
+  --radius-card: 22px;
+  --radius-pill: 999px;
+  --font: 'Golos Text', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 55% 40% at 0% 0%, rgba(0, 77, 64, 0.45), transparent 70%),
+    var(--bg);
+}
+
+.app-shell--plain {
+  background: var(--bg);
+}
+
+.app-shell--welcome {
+  background: radial-gradient(circle at center, #005047 0%, #001a18 72%);
+}
+
+.page {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+.page--center {
+  min-height: calc(100vh - 88px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.error-text {
+  color: #ff8a80;
+  font-size: 14px;
+  text-align: center;
+  margin: 8px 0 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}

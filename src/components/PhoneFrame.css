@@ -1,0 +1,93 @@
+.phone-frame {
+  width: 280px;
+  height: 560px;
+  border-radius: 42px;
+  border: 1.5px solid rgba(180, 180, 180, 0.55);
+  background: #0d0d0d;
+  padding: 10px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.phone-frame__notch {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 88px;
+  height: 18px;
+  border-radius: 12px;
+  background: #1a1a1a;
+  z-index: 2;
+}
+
+.phone-frame__screen {
+  height: 100%;
+  border-radius: 34px;
+  background: linear-gradient(180deg, #0b2420 0%, #071614 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 56px 20px 36px;
+}
+
+.phone-frame__name {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 48px;
+}
+
+.phone-frame__avatar {
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00c9b1 0%, #9aa7a5 100%);
+  box-shadow: 0 0 30px rgba(0, 201, 177, 0.2);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.phone-frame__avatar--pulse {
+  transform: scale(1.04);
+  box-shadow: 0 0 40px rgba(0, 210, 193, 0.45);
+  animation: avatar-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes avatar-pulse {
+  0%,
+  100% {
+    transform: scale(1.02);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+.phone-frame__hangup {
+  margin-top: auto;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: none;
+  background: #e53935;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 24px rgba(229, 57, 53, 0.35);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.phone-frame__hangup:hover {
+  transform: scale(1.04);
+  filter: brightness(1.05);
+}
+
+@media (max-width: 960px) {
+  .phone-frame {
+    width: 240px;
+    height: 480px;
+  }
+
+  .phone-frame__avatar {
+    width: 132px;
+    height: 132px;
+  }
+}

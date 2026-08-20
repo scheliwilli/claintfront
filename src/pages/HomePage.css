@@ -1,0 +1,18 @@
+.home-page {
+  gap: 36px;
+  text-align: center;
+}
+
+.home-page__title {
+  margin: 0;
+  max-width: 640px;
+  font-size: clamp(22px, 3.2vw, 30px);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.home-page__cta {
+  min-width: min(420px, 90vw);
+  min-height: 56px;
+  font-size: 20px;
+}
