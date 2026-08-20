@@ -27,6 +27,7 @@ export default function CallPage() {
   const chatRef = useRef(null);
   const turnRef = useRef('user'); // user | client
   const bufferRef = useRef('');
+  const clientBufferRef = useRef('');
   const silenceTimerRef = useRef(null);
   const recognitionRef = useRef(null);
   const wantListenRef = useRef(false);
@@ -177,38 +178,61 @@ export default function CallPage() {
       if (!chunk) return;
 
       if (chunk.content) {
-        spokeChunkRef.current = true;
-        enqueueSpeak(chunk.content);
+        // accumulate incoming content into client buffer
+        clientBufferRef.current = `${clientBufferRef.current}${chunk.content}`;
 
+        // update UI message with accumulated buffer
         setMessages((prev) => {
           const id = currentClientIdRef.current;
           if (!id) {
             const newId = `c-${Date.now()}`;
             currentClientIdRef.current = newId;
-            return [...prev, { id: newId, role: 'client', text: chunk.content }];
+            return [...prev, { id: newId, role: 'client', text: clientBufferRef.current }];
           }
-          return prev.map((msg) =>
-            msg.id === id ? { ...msg, text: `${msg.text}${chunk.content}` } : msg
-          );
+          return prev.map((msg) => (msg.id === id ? { ...msg, text: clientBufferRef.current } : msg));
         });
+
+        // extract complete sentences and enqueue them for TTS
+        // sentences end with '.', '!' or '?'
+        const sentenceRegex = /([\s\S]*?[.!?])\s*/g;
+        let match;
+        let lastIndex = 0;
+        const text = clientBufferRef.current;
+        while ((match = sentenceRegex.exec(text))) {
+          const sentence = match[1].trim();
+          if (sentence) {
+            enqueueSpeak(sentence);
+          }
+          lastIndex = sentenceRegex.lastIndex;
+        }
+
+        // keep the remainder (partial sentence) in buffer
+        clientBufferRef.current = text.slice(lastIndex);
       }
 
       if (chunk.isFinal) {
         const full = chunk.fullMessageContent?.trim();
-        if (full) {
-          if (!spokeChunkRef.current) {
-            enqueueSpeak(full);
+
+        // if server provided full content, use it to replace message; otherwise use accumulated buffer
+        const finalText = full || `${clientBufferRef.current}`.trim();
+
+        if (finalText) {
+          // if there's any remaining partial text (no terminator), speak it now
+          if (clientBufferRef.current.trim()) {
+            enqueueSpeak(clientBufferRef.current.trim());
           }
+
           setMessages((prev) => {
             const id = currentClientIdRef.current;
             if (!id) {
-              return [...prev, { id: `c-${Date.now()}`, role: 'client', text: full }];
+              return [...prev, { id: `c-${Date.now()}`, role: 'client', text: finalText }];
             }
-            return prev.map((msg) => (msg.id === id ? { ...msg, text: full } : msg));
+            return prev.map((msg) => (msg.id === id ? { ...msg, text: finalText } : msg));
           });
         }
 
-        spokeChunkRef.current = false;
+        // reset client buffer and id after TTS queue finishes
+        clientBufferRef.current = '';
         currentClientIdRef.current = null;
         ttsQueueRef.current = ttsQueueRef.current.finally(() => {
           setClientSpeaking(false);
