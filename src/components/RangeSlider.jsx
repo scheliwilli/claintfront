@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import './RangeSlider.css';
 
-export default function RangeSlider({ label, value, onChange, min = 0, max = 100 }) {
+export default function RangeSlider({ label, value, onChange, min = 0, max = 100, valueSuffix = '%' }) {
   const id = useId();
   const percent = ((value - min) / (max - min)) * 100;
 
@@ -23,7 +23,7 @@ export default function RangeSlider({ label, value, onChange, min = 0, max = 100
             background: `linear-gradient(90deg, #00d2c1 0%, #5ad0ff ${percent}%, #2a2a2a ${percent}%, #2a2a2a 100%)`,
           }}
         />
-        <span className="range-slider__value">{value}%</span>
+        <span className="range-slider__value">{value}{valueSuffix}</span>
       </div>
     </div>
   );

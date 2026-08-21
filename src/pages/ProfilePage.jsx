@@ -12,7 +12,6 @@ export default function ProfilePage() {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
   const [email, setEmail] = useState(user?.email || '');
-  const [password, setPassword] = useState('');
   const [savedHint, setSavedHint] = useState('');
 
   const dialogsCount = user?.dialogs_count ?? 0;
@@ -71,9 +70,8 @@ export default function ProfilePage() {
               />
               <PillInput
                 type="password"
-                placeholder="Пароль"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                value="••••••••"
+                readOnly
               />
               <button type="button" className="profile-page__change-pass auth-card__link">
                 Изменить пароль

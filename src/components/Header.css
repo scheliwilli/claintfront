@@ -7,10 +7,13 @@
 }
 
 .app-header__logo {
-  font-size: 28px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: #fff;
+  display: inline-flex;
+  align-items: center;
+}
+
+.app-header__logo-img {
+  height: 36px;
+  display: block;
 }
 
 .app-header__nav {

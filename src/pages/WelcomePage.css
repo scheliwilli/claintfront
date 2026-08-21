@@ -15,28 +15,15 @@
 }
 
 .welcome-page__logo {
-  position: relative;
-  font-size: clamp(42px, 8vw, 64px);
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.welcome-page__i {
-  position: relative;
-}
-
-.welcome-page__i::before {
-  content: '';
-  position: absolute;
-  top: 0.08em;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0;
-  height: 0;
-  border-left: 0.18em solid transparent;
-  border-right: 0.18em solid transparent;
-  border-top: 0.22em solid #fff;
-  /* hide the default i-dot visually by covering; triangle sits above */
+.welcome-page__logo-img {
+  width: min(420px, 56vw);
+  height: auto;
+  display: block;
 }
 
 .welcome-page__badge {

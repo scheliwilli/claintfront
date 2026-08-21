@@ -15,7 +15,15 @@ export default function WelcomePage() {
     <div className="app-shell app-shell--welcome welcome-page">
       <div className="welcome-page__content">
         <div className="welcome-page__logo">
-          cla<span className="welcome-page__i">i</span>nt
+          <img
+            src={`/claint-logo.svg?v=${Date.now()}`}
+            alt="claint"
+            className="welcome-page__logo-img"
+            onError={(e) => {
+              console.error('Welcome logo failed to load, trying fallback', e);
+              e.currentTarget.src = '/claint-logo.svg';
+            }}
+          />
         </div>
         <div className="welcome-page__badge">
           AI-тренажёр разговора менеджера с клиентом.

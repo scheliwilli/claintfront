@@ -9,7 +9,7 @@ import './CreateDialogPage.css';
 export default function CreateDialogPage() {
   const navigate = useNavigate();
   const [warmth, setWarmth] = useState(90);
-  const [politeness, setPoliteness] = useState(50);
+  const [politeness, setPoliteness] = useState(5);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -52,6 +52,8 @@ export default function CreateDialogPage() {
             label="Обозначьте вежливость клиента"
             value={politeness}
             onChange={setPoliteness}
+            max={10}
+            valueSuffix=""
           />
         </div>
 
@@ -70,7 +72,7 @@ export default function CreateDialogPage() {
             disabled={loading}
             onClick={() => {
               const w = Math.floor(Math.random() * 101);
-              const p = Math.floor(Math.random() * 101);
+              const p = Math.floor(Math.random() * 11);
               setWarmth(w);
               setPoliteness(p);
               startDialog(w, p);
